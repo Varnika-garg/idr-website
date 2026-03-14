@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Institute of Digital Risk (IDR)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ─── CSS VARIABLES ─── */
+    :root {
+      --orange:   #FF6B00;
+      --orange-d: #CC5500;
+      --black:    #111111;
+      --white:    #FFFFFF;
+      --off:      #F7F5F2;
+      --muted:    #6B6B6B;
+      --border:   #E4E0D9;
+      --serif:    'Playfair Display', Georgia, serif;
+      --sans:     'Manrope', sans-serif;
+      --radius:   6px;
+      --shadow:   0 4px 24px rgba(0,0,0,0.08);
+      --transition: 0.25s ease;
+    }
+
+    /* ─── RESET ─── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--sans); color: var(--black); background: var(--white); line-height: 1.6; }
+    img, svg { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ─── UTILITY ─── */
+    .container { width: min(1160px, 92%); margin-inline: auto; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* ═══════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════ */
+    header {
+      position: sticky; top: 0; z-index: 900;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+
+    /* Logo */
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .nav-logo-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+    }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .nav-logo-text strong {
+      font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--black);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo-text span {
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    }
+
+    nav ul { display: flex; align-items: center; gap: 2rem; }
+    nav a {
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em;
+      color: var(--muted); transition: color var(--transition);
+    }
+    nav a:hover { color: var(--orange); }
+
+    .nav-cta {
+      background: var(--orange); color: var(--white) !important;
+      padding: 0.55rem 1.3rem; border-radius: var(--radius);
+      font-weight: 700 !important; transition: background var(--transition), transform var(--transition) !important;
+    }
+    .nav-cta:hover { background: var(--orange-d) !important; transform: translateY(-1px); }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none; background: none; border: none; cursor: pointer;
+      flex-direction: column; gap: 5px; padding: 4px;
+    }
+    .nav-toggle span {
+      display: block; width: 24px; height: 2px;
+      background: var(--black); border-radius: 2px;
+      transition: all var(--transition);
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ═══════════════════════════════════
+       HERO
+    ═══════════════════════════════════ */
+    #hero {
+      background: var(--black);
+      color: var(--white);
+      padding: 7rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Geometric background pattern */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,107,0,0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,107,0,0.07) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,107,0,0.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 1.5rem;
+    }
+    .hero-badge::before {
+      content: ''; width: 28px; height: 2px; background: var(--orange);
+    }
+
+    .hero-heading {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 900; line-height: 1.08;
+      margin-bottom: 1.5rem;
+    }
+    .hero-heading .accent { color: var(--orange); }
+
+    .hero-sub {
+      font-size: 1rem; line-height: 1.75; color: rgba(255,255,255,0.7);
+      margin-bottom: 2.5rem; max-width: 480px;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--sans); font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.04em; padding: 0.85rem 1.8rem;
+      border-radius: var(--radius); transition: all var(--transition); cursor: pointer; border: none;
+    }
+    .btn-orange { background: var(--orange); color: var(--white); }
+    .btn-orange:hover { background: var(--orange-d); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,107,0,0.35); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.3); }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.07); }
+
+    /* Hero cube graphic */
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cube-wrap {
+      position: relative; width: 300px; height: 300px;
+      animation: floatY 5s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    .hero-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      margin-top: 3rem; border: 1px solid rgba(255,255,255,0.1);
+    }
+    .stat-box {
+      padding: 1.4rem 1.6rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-box:nth-child(2), .stat-box:nth-child(4) { border-right: none; }
+    .stat-num {
+      font-family: var(--serif); font-size: 2rem; font-weight: 700; color: var(--orange);
+      line-height: 1; margin-bottom: 0.3rem;
+    }
+    .stat-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+
+    /* ═══════════════════════════════════
+       PIPELINE STRIP
+    ═══════════════════════════════════ */
+    .pipeline {
+      background: var(--orange);
+      padding: 1.4rem 0;
+      overflow: hidden;
+    }
+    .pipeline-inner {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; flex-wrap: wrap;
+    }
+    .pipe-step {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0 2rem;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--white);
+    }
+    .pipe-step:not(:last-child)::after {
+      content: '→'; font-size: 1rem; opacity: 0.6;
+      margin-left: 1rem;
+    }
+    .pipe-icon { font-size: 1.1rem; }
+
+    /* ═══════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════ */
+    #about { padding: 6rem 0; background: var(--white); }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: center;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--orange);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 1.2rem;
+    }
+    .section-eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--orange); }
+
+    .section-heading {
+      font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700; line-height: 1.15; margin-bottom: 1.8rem;
+    }
+
+    .about-body p {
+      font-size: 0.95rem; line-height: 1.85; color: #444; margin-bottom: 1.2rem;
+    }
+    .about-body p strong { color: var(--black); font-weight: 700; }
+
+    .about-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.8rem; }
+    .badge {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.4rem 0.9rem; border-radius: 3px;
+      border: 1.5px solid var(--border); color: var(--muted);
+      transition: all var(--transition);
+    }
+    .badge:hover { border-color: var(--orange); color: var(--orange); }
+
+    .about-visual {
+      background: var(--off);
+      border-radius: 12px;
+      padding: 2.5rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    }
+    .about-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border-left: 3px solid var(--orange);
+    }
+    .about-card-icon { font-size: 1.4rem; margin-bottom: 0.7rem; }
+    .about-card h4 { font-size: 0.8rem; font-weight: 700; color: var(--black); margin-bottom: 0.4rem; }
+    .about-card p  { font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+
+    /* ═══════════════════════════════════
+       PILLARS
+    ═══════════════════════════════════ */
+    #pillars { padding: 6rem 0; background: var(--off); }
+
+    .pillars-header { text-align: center; max-width: 600px; margin-inline: auto; margin-bottom: 4rem; }
+    .pillars-header .section-heading { margin-bottom: 1rem; }
+    .pillars-header p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+
+    .pillar-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow);
+      border-top: 4px solid transparent;
+      transition: all var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .pillar-card:hover {
+      border-top-color: var(--orange);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    .pillar-num {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 1.2rem;
+    }
+    .pillar-icon-wrap {
+      width: 52px; height: 52px; border-radius: 10px;
+      background: rgba(255,107,0,0.08);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem; font-size: 1.4rem;
+    }
+    .pillar-card h3 {
+      font-family: var(--serif); font-size: 1.35rem; font-weight: 700;
+      margin-bottom: 0.8rem; color: var(--black);
+    }
+    .pillar-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.75; flex: 1; }
+
+    .pillar-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1.5rem; }
+    .pillar-tag {
+      font-size: 0.64rem; font-weight: 600; letter-spacing: 0.08em;
+      padding: 0.25rem 0.65rem; border-radius: 3px;
+      background: rgba(255,107,0,0.08); color: var(--orange);
+    }
+
+    /* Pipeline visual */
+    .pipeline-visual {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; margin-top: 3.5rem; flex-wrap: wrap;
+    }
+    .pv-step {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.6rem; padding: 1.2rem 1.5rem;
+      background: var(--white); border-radius: var(--radius);
+      box-shadow: var(--shadow); min-width: 110px;
+    }
+    .pv-icon { font-size: 1.5rem; }
+    .pv-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--black);
+    }
+    .pv-arrow {
+      font-size: 1.2rem; color: var(--orange); padding: 0 0.5rem; margin-bottom: 1rem;
+    }
+
+    /* ═══════════════════════════════════
+       COMMUNITY
+    ═══════════════════════════════════ */
+    #community { padding: 6rem 0; background: var(--white); }
+
+    .community-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+
+    .community-left .section-heading { margin-bottom: 1.2rem; }
+    .community-left p { font-size: 0.9rem; color: #444; line-height: 1.8; margin-bottom: 1rem; }
+
+    .audience-list { display: flex; flex-direction: column; gap: 0; }
+    .audience-item {
+      display: flex; align-items: center; gap: 1.2rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+    .audience-item:first-child { border-top: 1px solid var(--border); }
+    .audience-item:hover { padding-left: 6px; }
+    .audience-item:hover .ai-num { color: var(--orange); }
+
+    .ai-num {
+      font-family: var(--serif); font-size: 1rem; color: var(--border);
+      min-width: 28px; font-weight: 700; transition: color var(--transition);
+    }
+    .ai-body { flex: 1; }
+    .ai-name { font-weight: 700; font-size: 0.9rem; color: var(--black); }
+    .ai-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .ai-badge {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.25rem 0.6rem; border-radius: 3px;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+
+    .sectors-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;
+    }
+    .sector-card {
+      background: var(--off); border-radius: var(--radius);
+      padding: 1.4rem; border-left: 3px solid var(--orange);
+      transition: all var(--transition);
+    }
+    .sector-card:hover { transform: translateX(4px); }
+    .sector-icon { font-size: 1.3rem; margin-bottom: 0.6rem; }
+    .sector-name { font-size: 0.82rem; font-weight: 700; color: var(--black); margin-bottom: 0.3rem; }
+    .sector-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.6; }
+
+    /* ═══════════════════════════════════
+       CTA BANNER
+    ═══════════════════════════════════ */
+    .cta-banner {
+      background: var(--black);
+      padding: 5rem 0;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(255,107,0,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-banner h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--white); margin-bottom: 1rem; position: relative;
+    }
+    .cta-banner p {
+      font-size: 0.95rem; color: rgba(255,255,255,0.6);
+      max-width: 500px; margin-inline: auto; margin-bottom: 2rem; position: relative;
+    }
+    .cta-banner .btn { position: relative; }
+
+    /* ═══════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════ */
+    #contact { padding: 6rem 0; background: var(--off); }
+
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start;
+    }
+
+    .contact-info h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 1rem; }
+    .contact-info p { font-size: 0.88rem; color: #555; line-height: 1.8; margin-bottom: 2rem; }
+
+    .contact-detail {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .cd-icon {
+      width: 38px; height: 38px; border-radius: var(--radius);
+      background: rgba(255,107,0,0.1); color: var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .cd-text strong { display: block; font-size: 0.78rem; font-weight: 700; color: var(--black); }
+    .cd-text span   { font-size: 0.78rem; color: var(--muted); }
+
+    /* Form */
+    .contact-form {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+    .contact-form h3 {
+      font-family: var(--serif); font-size: 1.3rem; margin-bottom: 1.8rem;
+    }
+
+    .form-row { margin-bottom: 1.3rem; }
+    .form-row label {
+      display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--black); margin-bottom: 0.5rem;
+    }
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%; padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border); border-radius: var(--radius);
+      font-family: var(--sans); font-size: 0.9rem; color: var(--black);
+      background: var(--white); outline: none;
+      transition: border-color var(--transition);
+    }
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus { border-color: var(--orange); }
+    .form-row textarea { resize: vertical; min-height: 110px; }
+    .form-row select { appearance: none; cursor: pointer; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-submit {
+      width: 100%; margin-top: 0.5rem;
+      background: var(--orange); color: var(--white);
+      font-family: var(--sans); font-size: 0.88rem; font-weight: 700;
+      letter-spacing: 0.06em; padding: 1rem;
+      border: none; border-radius: var(--radius); cursor: pointer;
+      transition: all var(--transition);
+    }
+    .form-submit:hover { background: var(--orange-d); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,107,0,0.3); }
+
+    /* Success */
+    .form-success {
+      display: none; text-align: center; padding: 3rem 1rem;
+    }
+    .form-success .success-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .form-success h3 { font-family: var(--serif); font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .form-success p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ═══════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════ */
+    footer {
+      background: var(--black); color: var(--white); padding: 4rem 0 2rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+      padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 2rem;
+    }
+    .footer-brand .nav-logo-text strong { color: var(--white); }
+    .footer-brand .nav-logo-text span   { color: rgba(255,255,255,0.35); }
+    .footer-tagline {
+      font-size: 0.82rem; color: rgba(255,255,255,0.45); margin-top: 1rem; line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 1rem;
+    }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul li a {
+      font-size: 0.82rem; color: rgba(255,255,255,0.5);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { font-size: 0.75rem; color: rgba(255,255,255,0.3); transition: color var(--transition); }
+    .footer-legal a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ═══════════════════════════════════
+       SCROLL REVEAL
+    ═══════════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left  { opacity: 0; transform: translateX(-28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal-right { opacity: 0; transform: translateX(28px);  transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ═══════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-inner, .community-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0;
+               background: var(--white); border-bottom: 1px solid var(--border); padding: 1.5rem 5%; gap: 1.2rem; }
+      nav ul.open { display: flex; }
+      .nav-toggle { display: flex; }
+    }
+    @media (max-width: 560px) {
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .sectors-grid { grid-template-columns: 1fr; }
+      .pipe-step { padding: 0 1rem; font-size: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header>
+    <div class="container nav-inner">
+
+      <a href="#hero" class="nav-logo" aria-label="IDR Home">
+  <img src="idr-logo1.png" alt="IDR Logo" class="nav-logo-icon">
+  <div class="nav-logo-text">
+    <strong>IDR</strong>
+    <span>Institute of Digital Risk</span>
+  </div>
+</a>
+
+      <nav aria-label="Primary navigation">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul id="navMenu" role="list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#pillars">Services</a></li>
+          <li><a href="#community">Community</a></li>
+          <li><a href="#contact" class="nav-cta">Register Interest</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══════════ HERO ══════════ -->
+    <section id="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-inner">
+
+          <div class="hero-content">
+            <p class="hero-badge">Industry-Led · UK University Backed</p>
+            <h1 class="hero-heading" id="hero-heading">
+              Advancing the<br/>
+              Future of <span class="accent">Digital Risk.</span>
+            </h1>
+            <p class="hero-sub">
+              IDR trains and deploys the next generation of digital risk practitioners — combining academic rigour with real-world industry application in cyber, technology, and AI risk.
+            </p>
+            <div class="hero-actions">
+              <a href="#pillars" class="btn btn-orange">
+                Explore Programs
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2.5 7H11.5M11.5 7L8 3.5M11.5 7L8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-outline">Hire Talent</a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-box">
+                <div class="stat-num">3+</div>
+                <div class="stat-label">Service Pillars</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">UK</div>
+                <div class="stat-label">University Partners</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">ISO</div>
+                <div class="stat-label">NIST · NIS2 · 27001</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">∞</div>
+                <div class="stat-label">Upskilling Paths</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="cube-wrap">
+              <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Large main cube -->
+                <polygon points="150,40 240,90 240,190 150,240 60,190 60,90" fill="none" stroke="rgba(255,107,0,0.25)" stroke-width="1.5"/>
+                <!-- Top face -->
+                <polygon points="150,40 240,90 150,140 60,90" fill="#FF6B00" opacity="0.9"/>
+                <!-- Left face -->
+                <polygon points="60,90 150,140 150,240 60,190" fill="#1A1A1A"/>
+                <!-- Right face -->
+                <polygon points="240,90 150,140 150,240 240,190" fill="#CC5500"/>
+                <!-- Shine on top -->
+                <polygon points="150,50 225,93 150,136 75,93" fill="white" opacity="0.08"/>
+                <!-- Inner cube (smaller, centered) -->
+                <polygon points="150,90 196,115 196,165 150,190 104,165 104,115" fill="none" stroke="rgba(255,107,0,0.4)" stroke-width="1"/>
+                <polygon points="150,90 196,115 150,140 104,115" fill="rgba(255,255,255,0.06)"/>
+                <!-- Vertical edges -->
+                <line x1="150" y1="140" x2="150" y2="240" stroke="rgba(255,107,0,0.6)" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <line x1="60"  y1="90"  x2="60"  y2="190" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                <line x1="240" y1="90"  x2="240" y2="190" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                <!-- Glowing corner dot -->
+                <circle cx="150" cy="40" r="5" fill="#FF6B00"/>
+                <circle cx="150" cy="40" r="10" fill="#FF6B00" opacity="0.2"/>
+                <!-- Small orbit ring -->
+                <ellipse cx="150" cy="155" rx="100" ry="16" fill="none" stroke="rgba(255,107,0,0.15)" stroke-width="1" stroke-dasharray="6,4"/>
+                <!-- Labels -->
+                <text x="150" y="112" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" fill="white" opacity="0.6" letter-spacing="2">STRUCTURE</text>
+                <text x="95"  y="170" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" fill="white" opacity="0.5" letter-spacing="1">RESILIENCE</text>
+                <text x="207" y="170" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" fill="white" opacity="0.5" letter-spacing="1">RISK</text>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PIPELINE STRIP ══════════ -->
+    <div class="pipeline" role="region" aria-label="IDR Model">
+      <div class="container">
+        <div class="pipeline-inner">
+          <div class="pipe-step"><span class="pipe-icon">🎓</span> Train</div>
+          <div class="pipe-step"><span class="pipe-icon">💡</span> Innovate</div>
+          <div class="pipe-step"><span class="pipe-icon">🤝</span> Hire</div>
+          <div class="pipe-step"><span class="pipe-icon">🚀</span> Deploy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ ABOUT ══════════ -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-inner">
+
+          <div class="about-body reveal-left">
+            <p class="section-eyebrow">About IDR</p>
+            <h2 class="section-heading" id="about-heading">Where Academic Insight Meets Industry Reality</h2>
+            <p>The <strong>Institute of Digital Risk (IDR)</strong> is an industry-led training and deployment hub built for high-consequence environments. We exist at the intersection of academic rigour and real-world risk application — where the cost of a wrong decision is not a KPI miss, but a systemic failure.</p>
+            <p>Through our <strong>UK university partnerships</strong>, we ground our programmes in the latest research. Through our industry network, we ensure every skill taught maps directly to the roles, frameworks, and challenges practitioners face today — in financial services, critical infrastructure, and beyond.</p>
+            <div class="about-badges">
+              <span class="badge">Cyber Risk</span>
+              <span class="badge">Technology Risk</span>
+              <span class="badge">AI Governance</span>
+              <span class="badge">ISO 27001</span>
+              <span class="badge">NIST</span>
+              <span class="badge">NIS2</span>
+              <span class="badge">UK University Backed</span>
+            </div>
+          </div>
+
+          <div class="about-visual reveal-right" aria-hidden="true">
+            <div class="about-card">
+              <div class="about-card-icon">🏛️</div>
+              <h4>Academic Foundation</h4>
+              <p>Backed by UK university research and theoretical frameworks for rigorous, evidence-based learning.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-card-icon">⚙️</div>
+              <h4>Industry Practice</h4>
+              <p>Curriculum co-designed with practitioners, mapped to real frameworks and live sector demands.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-card-icon">🛡️</div>
+              <h4>High-Consequence Focus</h4>
+              <p>Designed for regulated, critical environments where resilience and precision are non-negotiable.</p>
+            </div>
+            <div class="about-card">
+              <div class="about-card-icon">🌐</div>
+              <h4>Global Deployment</h4>
+              <p>IDR graduates and consultants are deployed across international organisations and regulated sectors.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PILLARS ══════════ -->
+    <section id="pillars" aria-labelledby="pillars-heading">
+      <div class="container">
+        <header class="pillars-header reveal">
+          <p class="section-eyebrow" style="justify-content:center;">Our Service Model</p>
+          <h2 class="section-heading" id="pillars-heading">Three Pillars. One Mission.</h2>
+          <p>IDR's model is built around three interconnected disciplines that span the full lifecycle of digital risk capability — from education through to innovation and deployment.</p>
+        </header>
+
+        <div class="pillars-grid">
+
+          <article class="pillar-card reveal">
+            <p class="pillar-num">01 / 03</p>
+            <div class="pillar-icon-wrap" aria-hidden="true">🎓</div>
+            <h3>Academy</h3>
+            <p>Intensive bootcamps and certified training pathways for students, graduates, and career-switchers. We compress years of on-the-job learning into structured, practitioner-led curricula — getting candidates deployment-ready, fast.</p>
+            <div class="pillar-tags">
+              <span class="pillar-tag">Bootcamps</span>
+              <span class="pillar-tag">Certifications</span>
+              <span class="pillar-tag">Upskilling</span>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <p class="pillar-num">02 / 03</p>
+            <div class="pillar-icon-wrap" aria-hidden="true">💡</div>
+            <h3>Innovation &amp; Incubation</h3>
+            <p>Developing next-generation risk models, AI governance frameworks, and proprietary IP. Our research function stays permanently ahead of emerging threats — translating frontier thinking into practical tools for regulated industries.</p>
+            <div class="pillar-tags">
+              <span class="pillar-tag">AI Governance</span>
+              <span class="pillar-tag">Risk Models</span>
+              <span class="pillar-tag">Proprietary IP</span>
+            </div>
+          </article>
+
+          <article class="pillar-card reveal">
+            <p class="pillar-num">03 / 03</p>
+            <div class="pillar-icon-wrap" aria-hidden="true">🛡️</div>
+            <h3>Advisory Services</h3>
+            <p>Hands-on advisory for global organisations implementing NIST, ISO 27001, and NIS2. We embed alongside your teams to build robust, audit-ready frameworks — then leave you with the internal capability to sustain them independently.</p>
+            <div class="pillar-tags">
+              <span class="pillar-tag">NIST</span>
+              <span class="pillar-tag">ISO 27001</span>
+              <span class="pillar-tag">NIS2</span>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Pipeline visual -->
+        <div class="pipeline-visual reveal" aria-label="IDR deployment pipeline" role="img">
+          <div class="pv-step">
+            <div class="pv-icon">🎓</div>
+            <div class="pv-label">Train</div>
+          </div>
+          <div class="pv-arrow" aria-hidden="true">→</div>
+          <div class="pv-step">
+            <div class="pv-icon">💡</div>
+            <div class="pv-label">Innovate</div>
+          </div>
+          <div class="pv-arrow" aria-hidden="true">→</div>
+          <div class="pv-step">
+            <div class="pv-icon">🤝</div>
+            <div class="pv-label">Hire</div>
+          </div>
+          <div class="pv-arrow" aria-hidden="true">→</div>
+          <div class="pv-step">
+            <div class="pv-icon">🚀</div>
+            <div class="pv-label">Deploy</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════ COMMUNITY ══════════ -->
+    <section id="community" aria-labelledby="community-heading">
+      <div class="container">
+        <div class="community-inner">
+
+          <div class="community-left reveal-left">
+            <p class="section-eyebrow">Who We Serve</p>
+            <h2 class="section-heading" id="community-heading">Built for People Who Protect Everything.</h2>
+            <p>IDR serves a focused ecosystem of individuals and organisations operating at the intersection of technology and consequence — where upskilling in digital and cyber risk is not optional, it's critical.</p>
+            <p>Whether you are starting your career, switching into risk, or leading a security function in a regulated firm — IDR has a programme for you.</p>
+
+            <div class="sectors-grid" style="margin-top:2.5rem;">
+              <div class="sector-card">
+                <div class="sector-icon">🏦</div>
+                <div class="sector-name">Financial Services</div>
+                <div class="sector-desc">Banks, insurers, fintechs navigating regulatory and cyber risk.</div>
+              </div>
+              <div class="sector-card">
+                <div class="sector-icon">⚡</div>
+                <div class="sector-name">Critical Infrastructure</div>
+                <div class="sector-desc">Energy, utilities, and transport operators managing systemic risk.</div>
+              </div>
+              <div class="sector-card">
+                <div class="sector-icon">🏥</div>
+                <div class="sector-name">Healthcare</div>
+                <div class="sector-desc">NHS trusts and health-tech organisations securing patient data.</div>
+              </div>
+              <div class="sector-card">
+                <div class="sector-icon">🏛️</div>
+                <div class="sector-name">Government &amp; Defence</div>
+                <div class="sector-desc">Public sector bodies facing advanced persistent threats.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="community-right reveal-right">
+            <p class="section-eyebrow">Audience</p>
+            <h3 class="section-heading" style="font-size:1.6rem; margin-bottom:0.5rem;">Who Joins IDR</h3>
+            <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1.5rem;">From first-year students to senior CISOs — IDR is built for ambition at every stage.</p>
+            <div class="audience-list" role="list">
+              <div class="audience-item" role="listitem">
+                <span class="ai-num">01</span>
+                <div class="ai-body">
+                  <div class="ai-name">University Students</div>
+                  <div class="ai-desc">Entering the field with academic grounding and career ambition</div>
+                </div>
+                <span class="ai-badge">Entry</span>
+              </div>
+              <div class="audience-item" role="listitem">
+                <span class="ai-num">02</span>
+                <div class="ai-body">
+                  <div class="ai-name">Career Switchers</div>
+                  <div class="ai-desc">Professionals pivoting into digital risk from adjacent fields</div>
+                </div>
+                <span class="ai-badge">Transition</span>
+              </div>
+              <div class="audience-item" role="listitem">
+                <span class="ai-num">03</span>
+                <div class="ai-body">
+                  <div class="ai-name">Risk Practitioners</div>
+                  <div class="ai-desc">Mid-career professionals seeking certified upskilling</div>
+                </div>
+                <span class="ai-badge">Mid-Level</span>
+              </div>
+              <div class="audience-item" role="listitem">
+                <span class="ai-num">04</span>
+                <div class="ai-body">
+                  <div class="ai-name">Risk Leaders &amp; CISOs</div>
+                  <div class="ai-desc">Senior leaders building team capability and framework maturity</div>
+                </div>
+                <span class="ai-badge">Senior</span>
+              </div>
+              <div class="audience-item" role="listitem">
+                <span class="ai-num">05</span>
+                <div class="ai-body">
+                  <div class="ai-name">Organisations</div>
+                  <div class="ai-desc">Enterprises seeking talent pipelines and advisory support</div>
+                </div>
+                <span class="ai-badge">Enterprise</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CTA BANNER ══════════ -->
+    <div class="cta-banner" role="complementary" aria-label="Call to action">
+      <div class="container">
+        <h2 class="reveal">Ready to Build Your Digital Risk Capability?</h2>
+        <p class="reveal">Whether you're an individual or an organisation — IDR has a pathway designed for you. Let's talk.</p>
+        <a href="#contact" class="btn btn-orange reveal">Register Your Interest →</a>
+      </div>
+    </div>
+
+    <!-- ══════════ CONTACT ══════════ -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-inner">
+
+          <div class="contact-info reveal-left">
+            <p class="section-eyebrow">Get In Touch</p>
+            <h2 id="contact-heading">Register Your Interest.</h2>
+            <p>Whether you're looking to enrol, hire IDR talent, or explore an advisory partnership — the first step is a conversation. Fill in the form and our team will be in touch within 48 hours.</p>
+
+            <div class="contact-detail">
+              <div class="cd-icon" aria-hidden="true">📍</div>
+              <div class="cd-text">
+                <strong>Location</strong>
+                <span>Location</span>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="cd-icon" aria-hidden="true">🎯</div>
+              <div class="cd-text">
+                <strong>Focus Areas</strong>
+                <span>Cyber, Technology &amp; AI Risk</span>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="cd-icon" aria-hidden="true">🤝</div>
+              <div class="cd-text">
+                <strong>Partnerships</strong>
+                <span>Universities &amp; Industry Leaders</span>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="cd-icon" aria-hidden="true">✉️</div>
+              <div class="cd-text">
+                <strong>Email</strong>
+                <span>@idr-institute.co.uk</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form reveal-right" role="form">
+            <h3>Send Us a Message</h3>
+            <div id="formBody">
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="fname">First Name *</label>
+                  <input type="text" id="fname" name="fname" placeholder="First Name" required autocomplete="given-name"/>
+                </div>
+                <div class="form-row">
+                  <label for="lname">Last Name</label>
+                  <input type="text" id="lname" name="lname" placeholder="Last Name" autocomplete="family-name"/>
+                </div>
+              </div>
+              <div class="form-row">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="IDR@company.com" required autocomplete="email"/>
+              </div>
+              <div class="form-row">
+                <label for="role">I am a…</label>
+                <select id="role" name="role">
+                  <option value="" disabled selected>Select your profile</option>
+                  <option>Student</option>
+                  <option>Career Switcher</option>
+                  <option>Risk Practitioner</option>
+                  <option>Risk Leader / CISO</option>
+                  <option>Organisation / Employer</option>
+                  <option>University / Academic Partner</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="message">How can we help? *</label>
+                <textarea id="message" name="message" placeholder="Tell us about your goals, your organisation, or what you're hoping to achieve with IDR…" required></textarea>
+              </div>
+              <button type="button" class="form-submit" id="formSubmit">Send Message →</button>
+            </div>
+            <div class="form-success" id="formSuccess" aria-live="polite">
+              <div class="success-icon">✅</div>
+              <h3>Message Received.</h3>
+              <p>Thank you for reaching out. The IDR team will be in touch within 48 hours. Welcome to the network.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo" style="margin-bottom:1rem;">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <polygon points="18,4  30,11  18,18  6,11" fill="#FF6B00"/>
+              <polygon points="6,11  18,18  18,30  6,23"  fill="#2a2a2a"/>
+              <polygon points="30,11 18,18  18,30  30,23" fill="#CC5500"/>
+            </svg>
+            <div class="nav-logo-text">
+              <strong>IDR</strong>
+              <span>Institute of Digital Risk</span>
+            </div>
+          </div>
+          <p class="footer-tagline">Training and deploying the next generation of digital risk practitioners in cyber, technology, and AI risk.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#pillars">Academy</a></li>
+            <li><a href="#pillars">Innovation &amp; Incubation</a></li>
+            <li><a href="#pillars">Advisory Services</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="#community">Students</a></li>
+            <li><a href="#community">Professionals</a></li>
+            <li><a href="#community">Organisations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get Started</h4>
+          <ul>
+            <li><a href="#contact">Register Interest</a></li>
+            <li><a href="#contact">Hire Talent</a></li>
+            <li><a href="#contact">Partner With Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Institute of Digital Risk. All rights reserved.</p>
+        <nav class="footer-legal" aria-label="Legal links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Accessibility</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Mobile nav toggle ──
+    const toggle = document.getElementById('navToggle');
+    const menu   = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      toggle.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+    // Close nav on link click (mobile)
+    menu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded', false);
+      });
+    });
+
+    // ── Scroll reveal ──
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger siblings in the same parent
+          const siblings = entry.target.parentElement.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+          let delay = 0;
+          siblings.forEach(sib => {
+            if (sib === entry.target) {
+              setTimeout(() => sib.classList.add('visible'), delay);
+            }
+            delay += 80;
+          });
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // ── Sticky header shadow on scroll ──
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      header.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.1)' : 'none';
+    }, { passive: true });
+
+    // ── Form submit ──
+    document.getElementById('formSubmit').addEventListener('click', function () {
+      const name  = document.getElementById('fname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg   = document.getElementById('message').value.trim();
+      if (!name || !email || !msg) {
+        // Simple inline validation
+        [
+          { id: 'fname',   val: name  },
+          { id: 'email',   val: email },
+          { id: 'message', val: msg   }
+        ].forEach(({ id, val }) => {
+          const el = document.getElementById(id);
+          el.style.borderColor = val ? '' : 'var(--orange)';
+        });
+        return;
+      }
+      document.getElementById('formBody').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
